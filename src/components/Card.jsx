@@ -20,7 +20,7 @@ export default function Card({
     // estilos por tamaño
     const variants = {
       normal: {
-        container: "w-64 h-96 text-base",
+        container: "w-64 aspect-[63.5/88] text-base",
         grid: "grid-cols-2 grid-rows-2 h-3/4",
         statValue: "text-6xl",
         statLabel: "text-sm",
@@ -29,13 +29,13 @@ export default function Card({
         footer: "h-1/4",
       },
       small: {
-        container: "w-24 h-40 text-xs",
+        container: "w-24 aspect-[63.5/88] text-xs",
         grid: "grid-cols-2 grid-rows-2 h-2/3",
         statValue: "text-xl",
-        statLabel: "text-[0.4rem]",
-        symbol: "w-6 h-6",
+        statLabel: "hidden",
+        symbol: "w-7 h-7",
         shuffle: "w-4 h-4 right-1",
-        footer: "h-1/3",
+        footer: "h-[34%]",
       },
     };
   
@@ -43,7 +43,7 @@ export default function Card({
   
     const renderStat = (value, label, bg) => (
       <div
-        className={`flex flex-col items-center justify-center ${bg} text-[#fcfce9] font-bold ${s.statValue}`}
+        className={`flex flex-col items-center justify-center ${bg} text-[#fcfce9] font-bold leading-none ${s.statValue}`}
       >
         {value >= 0 ? `+${value}` : value}
         <p className={s.statLabel}>{label}</p>
@@ -52,7 +52,7 @@ export default function Card({
   
     return (
       <div
-        className={`rounded-xl overflow-hidden shadow-lg border-2 border-gray-800 ${s.container}`}
+        className={`rounded-xl overflow-hidden shadow-lg border-0 ${s.container}`}
       >
         <div className={`grid ${s.grid}`}>
           {renderStat(awareness, "AWARENESS", "bg-[#1c9248]")}

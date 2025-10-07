@@ -124,7 +124,7 @@ export default function Deck() {
       </div>
       <div className="mt-4">
         <h2 className="text-lg font-semibold">Previous drawn cards (most recent first):</h2>
-        <div className="flex justify-center flex-wrap">
+        <div className="flex justify-center flex-wrap gap-2">
           {discard.length > 0 &&
             discard.map((card, index) => (
               <Card key={card.id ?? index} {...card} size="small" />
@@ -146,10 +146,10 @@ export default function Deck() {
 
         <div>
           <h3 className="text-lg font-semibold mt-4">Scouted Cards:</h3>
+          <p className="text-sm text-gray-500 mb-2">
+            The last card added to top will be the first to go.
+          </p>
           <div className="flex justify-center flex-wrap">
-            <p className="text-sm text-gray-500 mb-2">
-              The last card added to top will be the first to go.
-            </p>
             {scoutedCards.length > 0 ? (
               scoutedCards.map((card, index) => (
                 <div key={index} className="flex flex-col items-center m-1">
